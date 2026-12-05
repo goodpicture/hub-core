@@ -1,0 +1,55 @@
+{
+  "_note": "Merge these keys into this PC's ~/.claude/settings.json (don't overwrite the file). Change the paths to this PC's workspace and \"language\" to your own (e.g. \"english\", \"korean\").",
+  "language": "english",
+  "permissions": {
+    "additionalDirectories": [
+      "<workspace>/hub"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"<workspace>/hub/tools/session_start.py\"",
+            "timeout": 20
+          },
+          {
+            "type": "command",
+            "command": "python -I \"<workspace>/hub/tools/sync_global.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"<workspace>/hub/tools/session_start.py\" --end",
+            "timeout": 20
+          },
+          {
+            "type": "command",
+            "command": "python -I \"<workspace>/hub/tools/sync_global.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"<workspace>/hub/tools/sync_global.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
