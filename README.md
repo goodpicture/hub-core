@@ -1,6 +1,34 @@
-# Status hub (hub) — the rules
+# hub-core
 
 by gray
+
+**Give Claude Code a memory that survives `/clear` — one status file per project, read first at every session start.**
+
+Plain Markdown files and a few Python hooks (standard library only). No server, no database, no extra model.
+
+## Before / after
+
+| Without | With hub-core |
+|---|---|
+| Every new session starts from zero — you explain the project again. | The session-start hook names the project's `status.md` and Claude reads it first. |
+| Notes end up scattered across chats, files and memory. | One place per project: `status.md` (now · next · waiting on you, under 60 lines) + `progress_*.md` (details). |
+| Claude reads whole log files and burns context. | Details are found by section through `index.md` or `grep`, two or three at a time. |
+| "Done" with nothing to show for it. | A wrap-up checklist before every clear, and "done" needs evidence (test output · log · screenshot). |
+| Many projects or PCs drift apart. | `list.md` shows every project in one line; the hub is a git repo you sync between PCs. |
+
+## Install in 3 steps
+
+Needs: Claude Code and Python 3 on `PATH`.
+
+1. **Clone** this repo as `<workspace>\hub` — the folder that holds your project folders — and push it to a **private** repo of your own: your project records will live here.
+2. **Wire it up**: back up `~/.claude/CLAUDE.md`, replace it with `install/global_CLAUDE.md`, then merge the hooks from `install/settings_example.json` into `~/.claude/settings.json` (replace `<workspace>` with your path).
+3. **Check**: open Claude Code in any project and type `status`. You should see `[hub] Project status: …`, and the project gets its own cell in the hub.
+
+Details, moving existing projects and how to revert: `install/INSTALL.md`. The full rules follow below.
+
+---
+
+# Status hub (hub) — the rules
 
 These are the record-keeping rules for every project. The global CLAUDE.md and each project CLAUDE.md only point here.
 "Status" means `status.md` (legacy projects: `현황.md`).
